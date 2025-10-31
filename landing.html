@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Congreso de Ingenierías UDL 2025</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+    TIPOGRAFÍA Y TEMA CLARO
+    =========================================
+    */
+
+    /* 1. Aplicamos la fuente 'Inter' a toda la página */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden; /* Previene scroll horizontal por las animaciones */
+    }
+
+    /* 2. Damos más peso a los títulos para jerarquía */
+    h2 {
+      font-weight: 900; /* Títulos de sección más gruesos */
+      font-size: 2.5rem; /* Más grandes */
+    }
+    h3, h4, h5,
+    .navbar-brand,
+    .card-title,
+    .accordion-button {
+      font-weight: 700; /* Bold */
+    }
+
+    /* 3. Título principal súper grueso para impacto (Innovación) */
+    #hero h1 {
+      font-weight: 900; /* Black */
+      letter-spacing: -1.5px; /* Juntamos las letras (look moderno) */
+    }
+
+    /* 4. Definimos nuestro color primario para el modo claro */
+    :root {
+      --bs-primary: #00573F; /* Un verde UDL institucional */
+      --bs-primary-rgb: 0, 87, 63;
+    }
+
+    /* 5. Hacemos que los botones 'primary' usen nuestro verde */
+    .btn-primary {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: var(--bs-primary);
+      --bs-btn-border-color: var(--bs-primary);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: #004230; 
+      --bs-btn-hover-border-color: #003b2b;
+      --bs-btn-active-bg: #003b2b;
+      font-weight: 700; /* Botones también en bold */
+    }
+
+    /* 6. Hacemos que los botones 'outline-primary' usen nuestro verde */
+    .btn-outline-primary {
+      --bs-btn-color: var(--bs-primary);
+      --bs-btn-border-color: var(--bs-primary);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: var(--bs-primary);
+      --bs-btn-active-bg: var(--bs-primary);
+      font-weight: 700; /* Botones también en bold */
+    }
+    
+    /* 7. Cambiamos links, el brand y el botón de acordeón activo */
+    .navbar-brand,
+    .nav-link:hover,
+    .nav-link:focus,
+    .breadcrumb-item a:hover {
+      color: var(--bs-primary) !important;
+    }
+    
+    .accordion-button:not(.collapsed) {
+      color: var(--bs-primary);
+      background-color: rgba(var(--bs-primary-rgb), 0.1);
+    }
+    
+    .accordion-button:focus {
+       box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+    }
+    
+    /* 8. Cambiamos los badges (etiquetas) */
+    .text-bg-primary {
+      background-color: var(--bs-primary) !important;
+    }
+    
+    /* 9. Hacemos que el botón "Registro" del menú sea verde */
+    .navbar .btn-primary {
+       --bs-btn-color: #fff;
+       --bs-btn-hover-color: #fff;
+    }
+    
+    /* =========================================
+       TEMA OSCURO - VERDE PERSONALIZADO VISTOSO
+       =========================================
+    */
+    [data-bs-theme="dark"] {
+      /* 1. Colores de fondo y texto base */
+      --bs-body-bg: #0B1D19; /* Fondo muy oscuro, casi negro pero verde */
+      --bs-body-color: #E0E7E5; /* Texto principal claro, ligeramente verde */
+      --bs-tertiary-bg: #1A2B27; /* Fondo para secciones 'bg-light' en modo oscuro */
+      --bs-body-tertiary-bg: #152420; /* Fondo para 'bg-body-tertiary' (navbar, footer) */
+      --bs-border-color: #314D46; /* Bordes más sutiles */
+      --bs-secondary-color: #a0b5b0; /* Texto 'muted' */
+
+      /* 2. Componentes (Cards, Modal, Offcanvas) */
+      --bs-card-bg: #152420; /* Fondo de las tarjetas */
+      --bs-modal-bg: #152420; /* Fondo del modal */
+      --bs-offcanvas-bg: #152420; /* Fondo del menú offcanvas */
+
+      /* 3. Color Primario (Botones, links) - ¡DEBE SER MÁS BRILLANTE! */
+      /* Usamos un verde brillante para que contraste en el fondo oscuro */
+      --bs-primary: #10B981; 
+      --bs-primary-rgb: 16, 185, 129;
+
+      /* 4. Badges (Etiquetas) */
+      /* El badge de "Taller" (success) debe ser más brillante también */
+      --bs-success: #10B981;
+      --bs-success-rgb: 16, 185, 129;
+      
+      /* 5. Acordeón */
+      --bs-accordion-bg: #152420;
+      --bs-accordion-button-active-bg: rgba(var(--bs-primary-rgb), 0.15);
+      --bs-accordion-button-active-color: #fff;
+      
+      /* 6. Listas (Agenda) */
+      --bs-list-group-bg: #152420;
+      --bs-list-group-border-color: #314D46;
+      --bs-list-group-item-bg: #152420; /* Fondo de items de lista */
+    }
+
+    /* 7. Ajuste fino del botón 'outline-primary' en modo oscuro */
+    [data-bs-theme="dark"] .btn-outline-primary {
+        --bs-btn-color: var(--bs-primary);
+        --bs-btn-border-color: var(--bs-primary);
+        --bs-btn-hover-color: #0B1D19; /* Texto oscuro al pasar el mouse */
+        --bs-btn-hover-bg: var(--bs-primary);
+        --bs-btn-hover-border-color: var(--bs-primary);
+        --bs-btn-active-bg: var(--bs-primary);
+    }
+    
+    /* 8. ¡ESTA ES LA CORRECCIÓN DE ARMONÍA! 
+      Forzamos a que .bg-light (el Hero) use
+      nuestro fondo verde oscuro (--bs-tertiary-bg)
+      SOLAMENTE cuando el [data-bs-theme="dark"] esté activo.
+    */
+    [data-bs-theme="dark"] .bg-light {
+      background-color: var(--bs-tertiary-bg) !important;
+    }
+    
+    
+    /* =========================================
+       NUEVO: ESTILOS "INNOVADORES"
+       =========================================
+    */
+
+    /* 1. Hacemos todo más suave y redondeado */
+    .rounded, .card, .btn, .accordion-item, .modal-content, .offcanvas, .form-control {
+      border-radius: 0.75rem !important; /* Un radio de 12px, muy moderno */
+      border: var(--bs-border-width) solid var(--bs-border-color); /* Aseguramos bordes consistentes */
+    }
+    .accordion-item {
+      margin-bottom: 0.75rem; /* Separamos los items del acordeón */
+      border-radius: 0.75rem !important; /* Aseguramos que el item sea redondeado */
+    }
+    .accordion-item:first-of-type, .accordion-item:last-of-type {
+      border-radius: 0.75rem !important; /* Forzamos a quitar el redondeo default de Bootstrap */
+    }
+    
+    /* 2. Hacemos que las cards "floten" y la imagen haga ZOOM */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 87, 63, 0.07) !important; /* Sombra verde sutil */
+      overflow: hidden; /* Necesario para contener el zoom de la imagen */
+    }
+    .card:hover {
+      transform: translateY(-8px); /* Se levanta más */
+      box-shadow: 0 10px 30px rgba(0, 87, 63, 0.12) !important; /* Sombra más grande */
+    }
+    .card-img-top {
+      transition: transform 0.4s ease; /* Transición suave para el zoom */
+    }
+    .card:hover .card-img-top {
+      transform: scale(1.07); /* Efecto de zoom en la imagen */
+    }
+    
+    /* 3. Sombra de card para modo oscuro */
+    [data-bs-theme="dark"] .card {
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.04) !important; /* Sombra verde brillante sutil */
+    }
+    [data-bs-theme="dark"] .card:hover {
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1) !important;
+    }
+
+    /* 4. Imágenes redondeadas */
+    #hero img, .carousel-inner {
+       border-radius: 1rem !important; /* 16px para imágenes grandes */
+    }
+    .card-img-top {
+       border-radius: 0.75rem 0.75rem 0 0 !important; /* Solo redondea arriba */
+    }
+
+    /* 5. Botones con sombra para un look "presentado" */
+    .btn {
+       box-shadow: 0 4px 15px -5px rgba(var(--bs-primary-rgb), 0.5);
+       transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .btn:hover {
+       transform: translateY(-3px); /* Levanta el botón */
+       box-shadow: 0 7px 20px -5px rgba(var(--bs-primary-rgb), 0.7);
+    }
+    .btn-outline-primary:hover {
+      color: #fff !important; /* Hacemos que el texto sea blanco al pasar el mouse */
+    }
+    [data-bs-theme="dark"] .btn-outline-primary:hover {
+      color: #0B1D19 !important; /* Texto oscuro en modo dark */
+    }
+    
+    /* 6. Inputs del formulario */
+    .form-control:focus {
+      border-color: var(--bs-primary);
+      box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+    }
+    
+    /* 7. Navbar Flotante */
+    .navbar {
+      border-bottom: 0 !important; /* Quitamos el borde que pusimos antes */
+    }
+
+    /* 8. Carrete redondeado */
+    .carousel-control-prev, .carousel-control-next {
+      background-color: rgba(0, 0, 0, 0.2);
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50% !important; /* Hacemos los botones redondos */
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    [data-bs-theme="dark"] .carousel-control-prev, 
+    [data-bs-theme="dark"] .carousel-control-next {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+  </style>
+  </head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#hero">Congreso UDL 2025</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mainMenu">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menú</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#actividades">Actividades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#agenda">Agenda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#speakers">Speakers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-primary btn-sm px-3 ms-lg-2" href="#registro">Registro</a></li>
+        </ul>
+        <div class="ms-lg-3 mt-3 mt-lg-0 d-flex gap-2">
+          <button id="toggleTheme" class="btn btn-outline-secondary btn-sm">Modo oscuro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section id="hero" class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-12 col-md-6">
+        <h1 class="display-4 fw-bold">Congreso de Ingenierías 2025</h1>
+        <p class="lead text-muted">Innovación, Tecnología y Futuro. El principal evento de ingenierías de la región.</p>
+        <div class="d-flex gap-2">
+          <a href="#registro" class="btn btn-primary btn-lg">Regístrate ahora</a>
+          <a href="#agenda" class="btn btn-outline-primary btn-lg">Ver agenda</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 text-center">
+        <img src="img/foto_segundo_congreso_11.jpeg" class="img-fluid rounded shadow-lg" alt="Ilustración del Congreso UDL 2025">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="actividades" class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center">Nuestras Actividades</h2>
+    <p class="text-center text-muted mb-5">Conferencias magistrales y talleres prácticos con líderes de la industria.</p>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/colin.jpeg" class="card-img-top" alt="IA Industrial Cibersegura">
+          <div class="card-body">
+            <h5 class="card-title">IA Industrial Cibersegura</h5>
+            <p class="card-text">A cargo de: Ing. Oscar Colin Cortes (SIEMENS).</p>
+            <span class="badge text-bg-primary">Conferencia</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/coxca.jpeg" class="card-img-top" alt="Inspekto">
+          <div class="card-body">
+            <h5 class="card-title">Inspekto: IA con ADN Industria</h5>
+            <p class="card-text">A cargo de: Gilberto Coxca (Siemens Factory Automation).</p>
+            <span class="badge text-bg-primary">Conferencia</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/sanchez.jpeg" class="card-img-top" alt="Robots Colaborativos">
+          <div class="card-body">
+            <h5 class="card-title">Robots Colaborativos</h5>
+            <p class="card-text">A cargo de: Billy Sánchez Olivares (GUREGO).</p>
+            <span class="badge text-bg-primary">Conferencia</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/martinez.jpeg" class="card-img-top" alt="Simulación con SolidWorks">
+          <div class="card-body">
+            <h5 class="card-title">Simulación con SolidWorks</h5>
+            <p class="card-text">A cargo de: Hugo Martínez Zepeda (VIAS 3D).</p>
+            <span class="badge text-bg-success">Taller</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/macias.jpeg" class="card-img-top" alt="Ciencia de Datos">
+          <div class="card-body">
+            <h5 class="card-title">Ciencia de Datos</h5>
+            <p class="card-text">A cargo de: Dr. Ricardo Macías Jamaica (TECNM- Celaya).</p>
+            <span class="badge text-bg-success">Taller</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/ferro.jpeg" class="card-img-top" alt="Neuronas Artificiales">
+          <div class="card-body">
+            <h5 class="card-title">Introducción a las Neuronas Artificiales</h5>
+            <p class="card-text">A cargo de: Ing. Rodolfo Ferro (GameCoder Studios).</p>
+            <span class="badge text-bg-success">Taller</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="img/alvarez.jpeg" class="card-img-top" alt="Manufactura Aditiva">
+          <div class="card-body">
+            <h5 class="card-title">Manufactura Aditiva</h5>
+            <p class="card-text">A cargo de: Ing. José E. Álvarez Camarena (Flecha Amarilla).</p>
+            <span class="badge text-bg-success">Taller</span>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCharla">Más info</button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="agenda" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-4 text-center">Agenda del Evento</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <div class="accordion" id="agendaAcc">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#conferencias" aria-expanded="true">
+                Conferencias (Auditorio Principal)
+              </button>
+            </h2>
+            <div id="conferencias" class="accordion-collapse collapse show" data-bs-parent="#agendaAcc">
+              <div class="accordion-body">
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>7:00 - 7:30</strong><br>Registro</div>
+                    <span class="badge text-bg-secondary">Lobby</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>7:45 - 8:00</strong><br>Inauguración</div>
+                    <span class="badge text-bg-info">Auditorio</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>8:00 - 8:45</strong><br>Conferencia I: IA Industrial Cibersegura</div>
+                    <span class="badge text-bg-primary">Ing. Oscar Colin</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>9:00 - 9:30</strong><br>Desayuno</div>
+                    <span class="badge text-bg-secondary">Patio</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>9:45 - 10:30</strong><br>Conferencia II: Inspekto</div>
+                    <span class="badge text-bg-primary">Gilberto Coxca</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>10:45 - 11:30</strong><br>Conferencia III: Robots Colaborativos</div>
+                    <span class="badge text-bg-primary">Billy Sánchez</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div><strong>11:45 - 12:15</strong><br>Receso</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#talleres" aria-expanded="false">
+                Talleres (Laboratorios)
+              </button>
+            </h2>
+            <div id="talleres" class="accordion-collapse collapse" data-bs-parent="#agendaAcc">
+              <div class="accordion-body">
+                <p><strong>Horario: 12:15 - 14:00</strong></p>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex justify-content-between">
+                    Taller: Simulación con SolidWorks
+                    <span class="badge text-bg-success">Lab. 1</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between">
+                    Taller: Ciencia de Datos
+                    <span class="badge text-bg-success">Lab. 2</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between">
+                    Taller: Introducción a las Neuronas Artificiales
+                    <span class="badge text-bg-success">Lab. 3</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between">
+                    Taller: Manufactura Aditiva
+                    <span class="badge text-bg-success">Lab. 4</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cierre" aria-expanded="false">
+                Cierre
+              </button>
+            </h2>
+            <div id="cierre" class="accordion-collapse collapse" data-bs-parent="#agendaAcc">
+               <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div><strong>14:00 - 14:30</strong><br>Clausura, Rifa y Toma de Fotografía</div>
+                  <span class="badge text-bg-info">Auditorio</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="speakers" class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center">Nuestros Ponentes</h2>
+    <div class="row g-4 justify-content-center row-cols-1 row-cols-md-3 row-cols-lg-4">
+      
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/colin.jpeg" class="card-img-top" alt="Ing. Oscar Colin Cortes">
+          <div class="card-body">
+            <h5 class="card-title">Ing. Oscar Colin Cortes</h5>
+            <p class="card-text text-muted small">Cybersecurity Leader (America's) SIEMENS</p>
+            <span class="badge text-bg-primary fw-normal">Conferencista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/coxca.jpeg" class="card-img-top" alt="Gilberto Coxca">
+          <div class="card-body">
+            <h5 class="card-title">Gilberto Coxca</h5>
+            <p class="card-text text-muted small">Siemens Factory Automation</p>
+            <span class="badge text-bg-primary fw-normal">Conferencista</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/sanchez.jpeg" class="card-img-top" alt="Billy Sánchez Olivares">
+          <div class="card-body">
+            <h5 class="card-title">Billy Sánchez Olivares</h5>
+            <p class="card-text text-muted small">Project Manager Comercial Robótica León, GUREGO</p>
+            <span class="badge text-bg-primary fw-normal">Conferencista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/martinez.jpeg" class="card-img-top" alt="Hugo Martínez Zepeda">
+          <div class="card-body">
+            <h5 class="card-title">Hugo Martínez Zepeda</h5>
+            <p class="card-text text-muted small">CRE Aplication Engineer Mexico & Latam, VIAS 3D</p>
+            <span class="badge text-bg-success fw-normal">Tallerista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/macias.jpeg" class="card-img-top" alt="Dr. Ricardo Macías Jamaica">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Ricardo Macías Jamaica</h5>
+            <p class="card-text text-muted small">Depto. de Ingeniería Química, TECNM- Campus Celaya</p>
+            <span class="badge text-bg-success fw-normal">Tallerista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/ferro.jpeg" class="card-img-top" alt="Ing. Rodolfo Ferro">
+          <div class="card-body">
+            <h5 class="card-title">Ing. Rodolfo Ferro</h5>
+            <p class="card-text text-muted small">Desarrollador de IA y Block Chain, GameCoder Studios</p>
+            <span class="badge text-bg-success fw-normal">Tallerista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <img src="img/alvarez.jpeg" class="card-img-top" alt="Ing. José Emmanuel Álvarez Camarena">
+          <div class="card-body">
+            <h5 class="card-title">Ing. José E. Álvarez C.</h5>
+            <p class="card-text text-muted small">Ing. de Proyecto Tecnología a Bordo, Flecha Amarilla</p>
+            <span class="badge text-bg-success fw-normal">Tallerista</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-4 text-center">Galería de Eventos Anteriores</h2>
+    <div id="carouselGaleria" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner rounded shadow-lg">
+        
+        <div class="carousel-item active"><img src="img/foto_segundo_congreso_1.jpeg" class="d-block w-100" alt="Foto 1 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_2.jpeg" class="d-block w-100" alt="Foto 2 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_3.jpeg" class="d-block w-100" alt="Foto 3 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_4.jpeg" class="d-block w-100" alt="Foto 4 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_5.jpeg" class="d-block w-100" alt="Foto 5 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_6.jpeg" class="d-block w-100" alt="Foto 6 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_7.jpeg" class="d-block w-100" alt="Foto 7 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_8.jpeg" class="d-block w-100" alt="Foto 8 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_9.jpeg" class="d-block w-100" alt="Foto 9 galería"></div>
+        <div class="carousel-item"><img src="img/foto_segundo_congreso_10.jpeg" class="d-block w-100" alt="Foto 10 galería"></div>
+        
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="registro" class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="mb-4">Regístrate sin costo</h2>
+        <p class="text-muted mb-4">Asegura tu lugar en el congreso. Los talleres tienen cupo limitado.</p>
+        
+        <form class="row g-3 needs-validation" novalidate>
+          
+          <div class="col-md-6">
+            <label for="nombre" class="form-label">Nombre(s)</label>
+            <input type="text" class="form-control" id="nombre" required>
+            <div class="invalid-feedback">Ingresa tu nombre.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="correo" class="form-label">Correo Institucional</label>
+            <input type="email" class="form-control" id="correo" required>
+            <div class="invalid-feedback">Correo inválido.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="carrera" class="form-label">Carrera</label>
+            <input type="text" class="form-control" id="carrera" required>
+            <div class="invalid-feedback">Ingresa tu carrera.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="plantel" class="form-label">Plantel</label>
+            <input type="text" class="form-control" id="plantel" required>
+            <div class="invalid-feedback">Ingresa tu plantel.</div>
+          </div>
+          
+          <div class="col-12">
+            <button class="btn btn-success btn-lg" type="submit">Confirmar Registro</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div id="toastOk" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto text-success">Registro Exitoso</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+        </div>
+        <div class="toast-body">¡Registro enviado con éxito! Nos vemos en el congreso.</div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<footer class="py-4 bg-body-tertiary border-top">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+    <nav aria-label="breadcrumb" class="mb-2 mb-md-0">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="#hero">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Registro</li>
+      </ol>
+    </nav>
+    <small class="text-muted">© 2025 Congreso de Ingenierías UDL</small>
+  </div>
+</footer>
+
+<div class="modal fade" id="modalCharla" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detalles de la Actividad</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedo poner la biografía completa del ponente, los requisitos para el taller, o la descripción detallada de la conferencia.</p>
+        <p class="text-muted small">Ej. Requisitos para el taller: Traer laptop con VS Code instalado.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Esperamos a que todo el HTML esté listo antes de ejecutar el script
+  document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- Script del Toast (Punto 9) ---
+    const form = document.querySelector('.needs-validation');
+    const toastEl = document.getElementById('toastOk');
+    
+    // Solo intentamos crear el Toast SI Bootstrap se cargó primero
+    if (typeof bootstrap !== 'undefined') {
+      const toast = toastEl ? new bootstrap.Toast(toastEl) : null;
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          e.stopPropagation();
+        } else {
+          toast?.show(); 
+          form.reset();
+          form.classList.remove('was-validated');
+          return;
+        }
+        form.classList.add('was-validated');
+      });
+    } else {
+      console.error('Error: El JS de Bootstrap no se cargó a tiempo para el Toast.');
+    }
+
+    // --- Script del Modo Oscuro (Ahora sí funcionará) ---
+    const btnTheme = document.getElementById('toggleTheme');
+    
+    btnTheme?.addEventListener('click', () => {
+      const html = document.documentElement; // Busca la etiqueta <html>
+      // Revisa el tema actual y pone el contrario
+      const currentTheme = html.getAttribute('data-bs-theme');
+      
+      if (currentTheme === 'light') {
+        html.setAttribute('data-bs-theme', 'dark');
+      } else {
+        html.setAttribute('data-bs-theme', 'light');
+      }
+    });
+    
+  });
+</script>
+</body>
+</html>
